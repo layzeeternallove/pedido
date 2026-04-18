@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para Você... 🌹</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Lora:ital,wght@0,400;0,500;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Cinzel:wght@400;600;900&family=Dancing+Script:wght@400;600;700&family=Great+Vibes&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Cursor personalizado -->
+  <div id="custom-cursor">
+    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+      <path d="M10 2C10 2 3 7 3 12C3 15.866 6.134 19 10 19C13.866 19 17 15.866 17 12C17 7 10 2 10 2Z" fill="#FF4D6D"/>
+    </svg>
+  </div>
+  <div id="cursor-trail-container"></div>
+
+  <!-- Canvas de partículas -->
+  <canvas id="petals-canvas"></canvas>
+
+  <!-- ===================== SEÇÃO 1: HERO ===================== -->
+  <section id="hero" class="section section-hero">
+    <div class="parallax-layer layer-stars" id="stars-layer"></div>
+    <div class="parallax-layer layer-flowers-bg" aria-hidden="true">
+      <div class="bg-flower bf-1"></div>
+      <div class="bg-flower bf-2"></div>
+      <div class="bg-flower bf-3"></div>
+    </div>
+
+    <div class="hero-content reveal-stagger">
+      <p class="hero-eyebrow cinzel">Uma mensagem especial</p>
+      <h1 class="hero-title playfair">Para Você<span class="title-dot">...</span></h1>
+      <p class="hero-subtitle lora typewriter" id="hero-subtitle"></p>
+      <button class="btn-hero shimmer" id="btn-start">
+        Começar nossa história <span class="btn-arrow">→</span>
+      </button>
+    </div>
+
+    <div class="hero-scroll-indicator">
+      <div class="scroll-petal"></div>
+    </div>
+  </section>
+
+  <!-- ===================== SEÇÃO 2: NOSSA HISTÓRIA ===================== -->
+  <section id="historia" class="section section-historia hidden-section">
+    <div class="section-header reveal-up">
+      <p class="section-eyebrow cinzel">Capítulo I</p>
+      <h2 class="section-title playfair">Nossa História</h2>
+      <p class="section-desc lora">Cada momento que nos trouxe até aqui...</p>
+    </div>
+
+    <div class="timeline-wrapper">
+      <div class="timeline-track" id="timeline-track">
+
+        <div class="timeline-card reveal-bloom" data-index="0">
+          <div class="card-flower">
+            <svg class="small-rose" viewBox="0 0 60 60" width="50" height="50">
+              <circle cx="30" cy="30" r="12" fill="#C9184A" opacity="0.9"/>
+              <ellipse cx="30" cy="18" rx="8" ry="6" fill="#FF4D6D" opacity="0.85"/>
+              <ellipse cx="41" cy="25" rx="8" ry="6" fill="#C9184A" transform="rotate(45 41 25)" opacity="0.85"/>
+              <ellipse cx="41" cy="36" rx="8" ry="6" fill="#FF4D6D" transform="rotate(90 41 36)" opacity="0.85"/>
+              <ellipse cx="30" cy="43" rx="8" ry="6" fill="#C9184A" transform="rotate(135 30 43)" opacity="0.85"/>
+              <ellipse cx="19" cy="36" rx="8" ry="6" fill="#FF4D6D" transform="rotate(180 19 36)" opacity="0.85"/>
+              <ellipse cx="19" cy="25" rx="8" ry="6" fill="#C9184A" transform="rotate(225 19 25)" opacity="0.85"/>
+              <circle cx="30" cy="30" r="6" fill="#FFD700" opacity="0.9"/>
+            </svg>
+          </div>
+          <div class="card-content">
+            <span class="card-date cinzel">O começo</span>
+            <h3 class="card-title playfair">Quando eu te vi pela primeira vez</h3>
+            <p class="card-text lora">Teve um momento exato em que o mundo parou — e no meio de tudo, só existia você.</p>
+          </div>
+        </div>
+
+        <div class="timeline-card reveal-bloom" data-index="1">
+          <div class="card-flower">
+            <svg class="small-tulip" viewBox="0 0 60 70" width="45" height="55">
+              <ellipse cx="30" cy="25" rx="12" ry="18" fill="#C1121F" opacity="0.9"/>
+              <ellipse cx="20" cy="28" rx="10" ry="16" fill="#E63946" opacity="0.85" transform="rotate(-15 20 28)"/>
+              <ellipse cx="40" cy="28" rx="10" ry="16" fill="#C9184A" opacity="0.85" transform="rotate(15 40 28)"/>
+              <line x1="30" y1="43" x2="30" y2="65" stroke="#2D6A4F" stroke-width="3"/>
+              <ellipse cx="22" cy="55" rx="9" ry="5" fill="#40916C" transform="rotate(-20 22 55)"/>
+            </svg>
+          </div>
+          <div class="card-content">
+            <span class="card-date cinzel">As primeiras conversas</span>
+            <h3 class="card-title playfair">Quando eu descobri que era você</h3>
+            <p class="card-text lora">Falamos por horas e o tempo simplesmente desapareceu. Acho que foi aí que comecei a entender.</p>
+          </div>
+        </div>
+
+        <div class="timeline-card reveal-bloom" data-index="2">
+          <div class="card-flower">
+            <svg class="small-lily" viewBox="0 0 60 70" width="48" height="58">
+              <ellipse cx="30" cy="22" rx="7" ry="18" fill="#FFF8F0" opacity="0.95"/>
+              <ellipse cx="30" cy="22" rx="7" ry="18" fill="#FFF8F0" opacity="0.9" transform="rotate(60 30 35)"/>
+              <ellipse cx="30" cy="22" rx="7" ry="18" fill="#FFF8F0" opacity="0.9" transform="rotate(120 30 35)"/>
+              <ellipse cx="30" cy="22" rx="7" ry="18" fill="#FFF8F0" opacity="0.85" transform="rotate(180 30 35)"/>
+              <ellipse cx="30" cy="22" rx="7" ry="18" fill="#FFF8F0" opacity="0.85" transform="rotate(240 30 35)"/>
+              <ellipse cx="30" cy="22" rx="7" ry="18" fill="#FFF8F0" opacity="0.9" transform="rotate(300 30 35)"/>
+              <circle cx="30" cy="35" r="7" fill="#FFD700" opacity="0.95"/>
+              <line x1="30" y1="42" x2="30" y2="65" stroke="#2D6A4F" stroke-width="3"/>
+            </svg>
+          </div>
+          <div class="card-content">
+            <span class="card-date cinzel">Quando tudo ficou claro</span>
+            <h3 class="card-title playfair">O dia que não consigo esquecer</h3>
+            <p class="card-text lora">Teve um dia que você riu de um jeito especial — e eu soube, com certeza absoluta, que queria estar perto disso para sempre.</p>
+          </div>
+        </div>
+
+        <div class="timeline-card reveal-bloom" data-index="3">
+          <div class="card-flower">
+            <svg class="small-rose" viewBox="0 0 60 60" width="50" height="50">
+              <circle cx="30" cy="30" r="11" fill="#FF4D6D" opacity="0.9"/>
+              <ellipse cx="30" cy="19" rx="7" ry="5" fill="#C9184A" opacity="0.9"/>
+              <ellipse cx="40" cy="24" rx="7" ry="5" fill="#FF4D6D" transform="rotate(45 40 24)" opacity="0.9"/>
+              <ellipse cx="40" cy="36" rx="7" ry="5" fill="#C9184A" transform="rotate(90 40 36)" opacity="0.9"/>
+              <ellipse cx="30" cy="41" rx="7" ry="5" fill="#FF4D6D" transform="rotate(135 30 41)" opacity="0.9"/>
+              <ellipse cx="20" cy="36" rx="7" ry="5" fill="#C9184A" transform="rotate(180 20 36)" opacity="0.9"/>
+              <ellipse cx="20" cy="24" rx="7" ry="5" fill="#FF4D6D" transform="rotate(225 20 24)" opacity="0.9"/>
+              <circle cx="30" cy="30" r="5" fill="#FFD700"/>
+            </svg>
+          </div>
+          <div class="card-content">
+            <span class="card-date cinzel">Os detalhes pequenos</span>
+            <h3 class="card-title playfair">Tudo que aprendi sobre você</h3>
+            <p class="card-text lora">Seu jeito de torcer o nariz quando discorda. A forma como você cuida de tudo ao redor. Os sorrisos que são só meus.</p>
+          </div>
+        </div>
+
+        <div class="timeline-card reveal-bloom" data-index="4">
+          <div class="card-flower">
+            <svg class="small-tulip" viewBox="0 0 60 70" width="45" height="55">
+              <ellipse cx="30" cy="25" rx="11" ry="17" fill="#E63946" opacity="0.9"/>
+              <ellipse cx="21" cy="28" rx="9" ry="15" fill="#C9184A" opacity="0.85" transform="rotate(-15 21 28)"/>
+              <ellipse cx="39" cy="28" rx="9" ry="15" fill="#FF4D6D" opacity="0.85" transform="rotate(15 39 28)"/>
+              <line x1="30" y1="43" x2="30" y2="65" stroke="#2D6A4F" stroke-width="3"/>
+              <ellipse cx="38" cy="57" rx="9" ry="5" fill="#40916C" transform="rotate(20 38 57)"/>
+            </svg>
+          </div>
+          <div class="card-content">
+            <span class="card-date cinzel">Hoje</span>
+            <h3 class="card-title playfair">O momento mais importante</h3>
+            <p class="card-text lora">Depois de tudo, de cada memória e de cada instante ao seu lado — eu sei que é hora de dar um passo que muda tudo.</p>
+          </div>
+        </div>
+
+      </div>
+      <button class="timeline-nav nav-prev" id="nav-prev" aria-label="Anterior">‹</button>
+      <button class="timeline-nav nav-next" id="nav-next" aria-label="Próximo">›</button>
+    </div>
+
+    <div class="section-cta reveal-up">
+      <button class="btn-secondary" id="btn-to-quiz">Tem algo para descobrir →</button>
+    </div>
+  </section>
+
+  <!-- ===================== SEÇÃO 3: QUIZ ===================== -->
+  <section id="quiz" class="section section-quiz hidden-section">
+    <div class="section-header reveal-up">
+      <p class="section-eyebrow cinzel">Capítulo II</p>
+      <h2 class="section-title playfair">O que você sabe sobre nós?</h2>
+      <p class="section-desc lora">Cinco momentos, cinco memórias...</p>
+    </div>
+
+    <!-- Caule de progresso -->
+    <div class="quiz-stem-progress">
+      <div class="stem-line" id="stem-line"></div>
+      <div class="stem-flower" id="stem-flower">🌸</div>
+    </div>
+
+    <div class="quiz-container" id="quiz-container">
+      <!-- Cards gerados por JS -->
+    </div>
+
+    <div class="quiz-result hidden" id="quiz-result">
+      <div class="result-content reveal-bloom">
+        <p class="cinzel result-label">Resultado</p>
+        <h3 class="playfair result-title" id="result-title"></h3>
+        <p class="lora result-text" id="result-text"></p>
+        <button class="btn-secondary" id="btn-to-bouquet">Ver algo especial →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SEÇÃO 4: BUQUÊ VIRTUAL ===================== -->
+  <section id="buque" class="section section-buque hidden-section">
+    <div class="section-header reveal-up">
+      <p class="section-eyebrow cinzel">Capítulo III</p>
+      <h2 class="section-title playfair">Para Você</h2>
+      <p class="section-desc lora">Cada flor com um significado...</p>
+    </div>
+
+    <div class="bouquet-stage">
+      <div class="bouquet-wrapper" id="bouquet-wrapper">
+        <!-- SVG do buquê -->
+        <svg id="bouquet-svg" viewBox="0 0 400 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Buquê virtual com tulipas, rosas e lírios">
+
+          <!-- Caule principal -->
+          <path d="M 200 500 Q 195 420 190 380" stroke="#2D6A4F" stroke-width="6" fill="none" class="stem main-stem"/>
+          <path d="M 200 500 Q 205 430 210 390" stroke="#40916C" stroke-width="4" fill="none" class="stem"/>
+          <path d="M 200 500 Q 185 450 175 400" stroke="#2D6A4F" stroke-width="5" fill="none" class="stem"/>
+          <path d="M 200 500 Q 215 440 225 395" stroke="#40916C" stroke-width="5" fill="none" class="stem"/>
+          <path d="M 200 500 Q 170 460 155 410" stroke="#2D6A4F" stroke-width="4" fill="none" class="stem"/>
+
+          <!-- Folhas -->
+          <ellipse cx="175" cy="450" rx="22" ry="10" fill="#2D6A4F" transform="rotate(-30 175 450)" class="leaf leaf-1" opacity="0.9"/>
+          <ellipse cx="225" cy="445" rx="22" ry="10" fill="#40916C" transform="rotate(30 225 445)" class="leaf leaf-2" opacity="0.9"/>
+          <ellipse cx="160" cy="430" rx="18" ry="9" fill="#2D6A4F" transform="rotate(-45 160 430)" class="leaf leaf-3" opacity="0.85"/>
+          <ellipse cx="240" cy="425" rx="18" ry="9" fill="#40916C" transform="rotate(45 240 425)" class="leaf leaf-4" opacity="0.85"/>
+
+          <!-- Laço -->
+          <path d="M 185 490 Q 170 475 185 465 Q 200 480 185 490 Z" fill="#FF4D6D" opacity="0.9" class="ribbon"/>
+          <path d="M 215 490 Q 230 475 215 465 Q 200 480 215 490 Z" fill="#C9184A" opacity="0.9" class="ribbon"/>
+          <ellipse cx="200" cy="478" rx="8" ry="7" fill="#FFD700" class="ribbon-knot"/>
+
+          <!-- ===== TULIPAS (3) ===== -->
+
+          <!-- Tulipa 1 - esquerda -->
+          <g class="flower tulip tulip-1" transform="translate(105, 280)" data-flower="tulip">
+            <line x1="0" y1="100" x2="0" y2="0" stroke="#2D6A4F" stroke-width="4" class="flower-stem"/>
+            <ellipse cx="-12" cy="60" rx="18" ry="8" fill="#40916C" transform="rotate(-25 -12 60)" class="flower-leaf"/>
+            <!-- Pétalas -->
+            <ellipse cx="0" cy="-15" rx="14" ry="22" fill="#C1121F" opacity="0.95" class="petal"/>
+            <ellipse cx="-13" cy="-8" rx="12" ry="20" fill="#E63946" opacity="0.9" transform="rotate(-18 -13 -8)" class="petal"/>
+            <ellipse cx="13" cy="-8" rx="12" ry="20" fill="#C9184A" opacity="0.9" transform="rotate(18 13 -8)" class="petal"/>
+            <ellipse cx="0" cy="-18" rx="8" ry="14" fill="#FF4D6D" opacity="0.7" class="inner-petal"/>
+          </g>
+
+          <!-- Tulipa 2 - centro -->
+          <g class="flower tulip tulip-2" transform="translate(190, 240)" data-flower="tulip">
+            <line x1="0" y1="130" x2="0" y2="0" stroke="#2D6A4F" stroke-width="5" class="flower-stem"/>
+            <ellipse cx="16" cy="75" rx="20" ry="9" fill="#40916C" transform="rotate(22 16 75)" class="flower-leaf"/>
+            <ellipse cx="0" cy="-18" rx="15" ry="24" fill="#E63946" opacity="0.95" class="petal"/>
+            <ellipse cx="-14" cy="-10" rx="13" ry="21" fill="#C1121F" opacity="0.9" transform="rotate(-20 -14 -10)" class="petal"/>
+            <ellipse cx="14" cy="-10" rx="13" ry="21" fill="#C9184A" opacity="0.9" transform="rotate(20 14 -10)" class="petal"/>
+            <ellipse cx="0" cy="-20" rx="9" ry="16" fill="#FFB3C1" opacity="0.65" class="inner-petal"/>
+          </g>
+
+          <!-- Tulipa 3 - direita -->
+          <g class="flower tulip tulip-3" transform="translate(270, 295)" data-flower="tulip">
+            <line x1="0" y1="95" x2="0" y2="0" stroke="#2D6A4F" stroke-width="4" class="flower-stem"/>
+            <ellipse cx="-14" cy="55" rx="17" ry="8" fill="#2D6A4F" transform="rotate(-28 -14 55)" class="flower-leaf"/>
+            <ellipse cx="0" cy="-14" rx="13" ry="21" fill="#C9184A" opacity="0.95" class="petal"/>
+            <ellipse cx="-12" cy="-7" rx="11" ry="19" fill="#E63946" opacity="0.9" transform="rotate(-17 -12 -7)" class="petal"/>
+            <ellipse cx="12" cy="-7" rx="11" ry="19" fill="#C1121F" opacity="0.9" transform="rotate(17 12 -7)" class="petal"/>
+            <ellipse cx="0" cy="-16" rx="7" ry="13" fill="#FF4D6D" opacity="0.65" class="inner-petal"/>
+          </g>
+
+          <!-- ===== ROSAS (4) ===== -->
+
+          <!-- Rosa 1 -->
+          <g class="flower rose rose-1" transform="translate(140, 200)" data-flower="rose">
+            <line x1="0" y1="160" x2="0" y2="0" stroke="#40916C" stroke-width="4" class="flower-stem"/>
+            <ellipse cx="15" cy="95" rx="19" ry="8" fill="#2D6A4F" transform="rotate(25 15 95)" class="flower-leaf"/>
+            <ellipse cx="0" cy="0" rx="20" ry="20" fill="#C9184A" class="rose-base"/>
+            <ellipse cx="0" cy="-4" rx="16" ry="16" fill="#E63946" opacity="0.9"/>
+            <ellipse cx="-5" cy="-8" rx="11" ry="12" fill="#C9184A" opacity="0.85" transform="rotate(-20)"/>
+            <ellipse cx="6" cy="-9" rx="10" ry="11" fill="#FF4D6D" opacity="0.85" transform="rotate(20)"/>
+            <ellipse cx="0" cy="-12" rx="7" ry="9" fill="#C9184A" opacity="0.9"/>
+            <ellipse cx="-3" cy="-15" rx="5" ry="7" fill="#E63946" opacity="0.8" transform="rotate(-10)"/>
+            <ellipse cx="4" cy="-15" rx="5" ry="7" fill="#C9184A" opacity="0.8" transform="rotate(10)"/>
+            <ellipse cx="0" cy="-18" rx="4" ry="5" fill="#FF4D6D" opacity="0.9"/>
+          </g>
+
+          <!-- Rosa 2 -->
+          <g class="flower rose rose-2" transform="translate(230, 185)" data-flower="rose">
+            <line x1="0" y1="170" x2="0" y2="0" stroke="#2D6A4F" stroke-width="5" class="flower-stem"/>
+            <ellipse cx="-17" cy="100" rx="20" ry="9" fill="#40916C" transform="rotate(-22 -17 100)" class="flower-leaf"/>
+            <ellipse cx="0" cy="0" rx="22" ry="22" fill="#E63946" class="rose-base"/>
+            <ellipse cx="0" cy="-5" rx="17" ry="17" fill="#C9184A" opacity="0.9"/>
+            <ellipse cx="-6" cy="-9" rx="12" ry="13" fill="#E63946" opacity="0.85" transform="rotate(-22)"/>
+            <ellipse cx="7" cy="-10" rx="11" ry="12" fill="#C9184A" opacity="0.85" transform="rotate(22)"/>
+            <ellipse cx="0" cy="-13" rx="8" ry="10" fill="#E63946" opacity="0.9"/>
+            <ellipse cx="-4" cy="-17" rx="6" ry="8" fill="#C9184A" opacity="0.8" transform="rotate(-12)"/>
+            <ellipse cx="5" cy="-17" rx="6" ry="8" fill="#FF4D6D" opacity="0.8" transform="rotate(12)"/>
+            <ellipse cx="0" cy="-20" rx="4" ry="6" fill="#FFD700" opacity="0.85"/>
+          </g>
+
+          <!-- Rosa 3 - pequena, esquerda baixo -->
+          <g class="flower rose rose-3" transform="translate(80, 310)" data-flower="rose">
+            <line x1="0" y1="80" x2="0" y2="0" stroke="#40916C" stroke-width="3" class="flower-stem"/>
+            <ellipse cx="0" cy="0" rx="16" ry="16" fill="#C9184A" class="rose-base"/>
+            <ellipse cx="0" cy="-4" rx="12" ry="12" fill="#E63946" opacity="0.9"/>
+            <ellipse cx="-4" cy="-7" rx="8" ry="9" fill="#C9184A" opacity="0.85" transform="rotate(-20)"/>
+            <ellipse cx="5" cy="-7" rx="8" ry="9" fill="#FF4D6D" opacity="0.85" transform="rotate(20)"/>
+            <ellipse cx="0" cy="-10" rx="5" ry="7" fill="#E63946" opacity="0.9"/>
+            <ellipse cx="0" cy="-13" rx="3" ry="4" fill="#FFD700" opacity="0.9"/>
+          </g>
+
+          <!-- Rosa 4 - pequena, direita baixo -->
+          <g class="flower rose rose-4" transform="translate(310, 315)" data-flower="rose">
+            <line x1="0" y1="75" x2="0" y2="0" stroke="#2D6A4F" stroke-width="3" class="flower-stem"/>
+            <ellipse cx="0" cy="0" rx="15" ry="15" fill="#E63946" class="rose-base"/>
+            <ellipse cx="0" cy="-3" rx="11" ry="11" fill="#C9184A" opacity="0.9"/>
+            <ellipse cx="-4" cy="-6" rx="8" ry="9" fill="#E63946" opacity="0.85" transform="rotate(-18)"/>
+            <ellipse cx="4" cy="-6" rx="8" ry="9" fill="#C9184A" opacity="0.85" transform="rotate(18)"/>
+            <ellipse cx="0" cy="-9" rx="5" ry="6" fill="#FF4D6D" opacity="0.9"/>
+            <ellipse cx="0" cy="-12" rx="3" ry="4" fill="#FFD700" opacity="0.9"/>
+          </g>
+
+          <!-- ===== LÍRIOS (2) ===== -->
+
+          <!-- Lírio 1 - esquerda centro -->
+          <g class="flower lily lily-1" transform="translate(120, 175)" data-flower="lily">
+            <line x1="0" y1="200" x2="0" y2="0" stroke="#2D6A4F" stroke-width="4" class="flower-stem"/>
+            <ellipse cx="14" cy="120" rx="18" ry="8" fill="#40916C" transform="rotate(20 14 120)" class="flower-leaf"/>
+            <!-- 6 pétalas do lírio -->
+            <ellipse cx="0" cy="-20" rx="8" ry="22" fill="#FFF8F0" opacity="0.97" class="lily-petal lp-1"/>
+            <ellipse cx="0" cy="-20" rx="8" ry="22" fill="#FFF8F0" opacity="0.9" class="lily-petal lp-2" transform="rotate(60 0 0)"/>
+            <ellipse cx="0" cy="-20" rx="8" ry="22" fill="#FFF8F0" opacity="0.9" class="lily-petal lp-3" transform="rotate(120 0 0)"/>
+            <ellipse cx="0" cy="-20" rx="8" ry="22" fill="#FFF8F0" opacity="0.87" class="lily-petal lp-4" transform="rotate(180 0 0)"/>
+            <ellipse cx="0" cy="-20" rx="8" ry="22" fill="#FFF8F0" opacity="0.87" class="lily-petal lp-5" transform="rotate(240 0 0)"/>
+            <ellipse cx="0" cy="-20" rx="8" ry="22" fill="#FFF8F0" opacity="0.9" class="lily-petal lp-6" transform="rotate(300 0 0)"/>
+            <!-- Centro e estames -->
+            <circle cx="0" cy="0" r="8" fill="#FFD700" opacity="0.95" class="lily-center"/>
+            <line x1="0" y1="-5" x2="4" y2="-16" stroke="#FFE066" stroke-width="1.5" class="stamen"/>
+            <line x1="0" y1="-5" x2="-4" y2="-16" stroke="#FFE066" stroke-width="1.5" class="stamen"/>
+            <line x1="0" y1="-5" x2="0" y2="-18" stroke="#FFE066" stroke-width="1.5" class="stamen"/>
+            <circle cx="4" cy="-16" r="2.5" fill="#FFD700" class="anther"/>
+            <circle cx="-4" cy="-16" r="2.5" fill="#FFD700" class="anther"/>
+            <circle cx="0" cy="-18" r="2.5" fill="#FFD700" class="anther"/>
+          </g>
+
+          <!-- Lírio 2 - direita centro -->
+          <g class="flower lily lily-2" transform="translate(285, 178)" data-flower="lily">
+            <line x1="0" y1="195" x2="0" y2="0" stroke="#40916C" stroke-width="4" class="flower-stem"/>
+            <ellipse cx="-15" cy="115" rx="18" ry="8" fill="#2D6A4F" transform="rotate(-22 -15 115)" class="flower-leaf"/>
+            <ellipse cx="0" cy="-19" rx="7" ry="21" fill="#FFF8F0" opacity="0.97" class="lily-petal lp-1"/>
+            <ellipse cx="0" cy="-19" rx="7" ry="21" fill="#FFF8F0" opacity="0.9" class="lily-petal lp-2" transform="rotate(60 0 0)"/>
+            <ellipse cx="0" cy="-19" rx="7" ry="21" fill="#FFF8F0" opacity="0.9" class="lily-petal lp-3" transform="rotate(120 0 0)"/>
+            <ellipse cx="0" cy="-19" rx="7" ry="21" fill="#FFF8F0" opacity="0.87" class="lily-petal lp-4" transform="rotate(180 0 0)"/>
+            <ellipse cx="0" cy="-19" rx="7" ry="21" fill="#FFF8F0" opacity="0.87" class="lily-petal lp-5" transform="rotate(240 0 0)"/>
+            <ellipse cx="0" cy="-19" rx="7" ry="21" fill="#FFF8F0" opacity="0.9" class="lily-petal lp-6" transform="rotate(300 0 0)"/>
+            <circle cx="0" cy="0" r="7" fill="#FFD700" opacity="0.95" class="lily-center"/>
+            <line x1="0" y1="-4" x2="3" y2="-14" stroke="#FFE066" stroke-width="1.5" class="stamen"/>
+            <line x1="0" y1="-4" x2="-3" y2="-14" stroke="#FFE066" stroke-width="1.5" class="stamen"/>
+            <line x1="0" y1="-4" x2="0" y2="-17" stroke="#FFE066" stroke-width="1.5" class="stamen"/>
+            <circle cx="3" cy="-14" r="2" fill="#FFD700" class="anther"/>
+            <circle cx="-3" cy="-14" r="2" fill="#FFD700" class="anther"/>
+            <circle cx="0" cy="-17" r="2" fill="#FFD700" class="anther"/>
+          </g>
+
+          <!-- Pétalas decorativas espalhadas -->
+          <ellipse cx="70" cy="350" rx="12" ry="7" fill="#FFB3C1" opacity="0.6" transform="rotate(-30 70 350)" class="scattered-petal"/>
+          <ellipse cx="330" cy="360" rx="10" ry="6" fill="#FF4D6D" opacity="0.5" transform="rotate(40 330 360)" class="scattered-petal"/>
+          <ellipse cx="55" cy="250" rx="9" ry="5" fill="#FFF8F0" opacity="0.55" transform="rotate(-15 55 250)" class="scattered-petal"/>
+          <ellipse cx="345" cy="260" rx="11" ry="6" fill="#FFB3C1" opacity="0.5" transform="rotate(25 345 260)" class="scattered-petal"/>
+        </svg>
+
+        <!-- Tooltips das flores -->
+        <div class="flower-tooltip" id="tooltip-tulip">
+          <span class="tooltip-icon">🌷</span>
+          <p class="tooltip-text lora"><strong>Tulipa:</strong> "Meu amor por você é perfeito e declarado."</p>
+        </div>
+        <div class="flower-tooltip" id="tooltip-rose">
+          <span class="tooltip-icon">🌹</span>
+          <p class="tooltip-text lora"><strong>Rosa:</strong> "Você é o amor mais profundo da minha vida."</p>
+        </div>
+        <div class="flower-tooltip" id="tooltip-lily">
+          <span class="tooltip-icon">⚜️</span>
+          <p class="tooltip-text lora"><strong>Lírio:</strong> "Pureza, devoção e beleza que ilumina tudo."</p>
+        </div>
+      </div>
+
+      <button class="btn-smell shimmer" id="btn-smell">
+        <span>Cheirar o buquê</span> 🌸
+      </button>
+    </div>
+
+    <div class="section-cta reveal-up">
+      <button class="btn-secondary" id="btn-to-pergunta">Continuar →</button>
+    </div>
+  </section>
+
+  <!-- ===================== SEÇÃO 5: A GRANDE PERGUNTA ===================== -->
+  <section id="pergunta" class="section section-pergunta hidden-section">
+    <div class="hearts-rain" id="hearts-rain"></div>
+
+    <div class="pergunta-content">
+      <div class="declaration reveal-up">
+        <p class="cinzel declaration-label">Com todo o meu coração</p>
+        <div class="declaration-text dancing" id="declaration-text"></div>
+      </div>
+
+      <div class="the-question reveal-bloom" id="the-question">
+        <h2 class="question-text playfair" id="question-display"></h2>
+      </div>
+
+      <div class="answer-buttons" id="answer-buttons">
+        <button class="btn-yes shimmer" id="btn-yes">
+          SIM, eu quero! 💕
+        </button>
+        <button class="btn-maybe" id="btn-maybe">
+          Ainda estou pensando...
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SEÇÃO 6: CELEBRAÇÃO ===================== -->
+  <section id="celebracao" class="section section-celebracao hidden-section">
+    <canvas id="fireworks-canvas"></canvas>
+
+    <div class="celebration-content">
+      <div class="celebration-emoji-rain" id="emoji-rain"></div>
+
+      <div class="celebration-message reveal-bloom">
+        <p class="cinzel celebration-label">Hoje começa</p>
+        <h2 class="playfair celebration-title">A nossa história</h2>
+        <p class="lora celebration-text">
+          De hoje em diante, cada amanhecer vai ter um significado diferente.<br/>
+          Porque ele começa sabendo que você disse sim.
+        </p>
+
+        <div class="day-counter">
+          <span class="cinzel counter-label">Dia</span>
+          <span class="counter-number dancing" id="day-number">1</span>
+          <span class="cinzel counter-label">de muitos juntos</span>
+        </div>
+
+        <button class="btn-save shimmer" id="btn-save">
+          Guardar esse momento 📸
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
