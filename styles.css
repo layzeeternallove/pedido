@@ -489,8 +489,9 @@ body {
   inset: 0;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
-  background: rgba(255,255,255,0.04);
-  backdrop-filter: blur(16px);
+  /* fundo sólido: evita que o conteúdo da face oposta vaze
+     (backdrop-filter + backface-visibility não se combinam bem) */
+  background: #180610;
   border: 1px solid rgba(201, 24, 74, 0.3);
   border-radius: 20px;
   padding: 2.5rem 2rem;
@@ -499,12 +500,18 @@ body {
   align-items: center;
   justify-content: center;
   gap: 1.5rem;
-  box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.6);
+}
+
+.card-face-front {
+  background: linear-gradient(145deg, #1f0a18, #180610);
 }
 
 .card-face-back {
   transform: rotateY(180deg);
-  border-color: rgba(255, 215, 0, 0.3);
+  border-color: rgba(255, 215, 0, 0.35);
+  background: linear-gradient(145deg, #1a0b10, #0f0409);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,215,0,0.08);
 }
 
 .quiz-question-num {
