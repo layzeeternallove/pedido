@@ -1,0 +1,534 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 640" width="500" height="640" role="img" aria-label="Buquê virtual com tulipas vermelhas, rosas carmim e lírios brancos">
+  <defs>
+    <!-- Gradientes das tulipas -->
+    <radialGradient id="tulip-grad-1" cx="40%" cy="30%" r="60%">
+      <stop offset="0%" stop-color="#FF4D6D"/>
+      <stop offset="60%" stop-color="#C1121F"/>
+      <stop offset="100%" stop-color="#7B0D1E"/>
+    </radialGradient>
+    <radialGradient id="tulip-grad-2" cx="45%" cy="25%" r="65%">
+      <stop offset="0%" stop-color="#E63946"/>
+      <stop offset="55%" stop-color="#C9184A"/>
+      <stop offset="100%" stop-color="#7B0D1E"/>
+    </radialGradient>
+    <radialGradient id="tulip-grad-3" cx="50%" cy="30%" r="60%">
+      <stop offset="0%" stop-color="#FF4D6D"/>
+      <stop offset="50%" stop-color="#E63946"/>
+      <stop offset="100%" stop-color="#C1121F"/>
+    </radialGradient>
+
+    <!-- Gradientes das rosas -->
+    <radialGradient id="rose-center" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#FF4D6D"/>
+      <stop offset="40%" stop-color="#C9184A"/>
+      <stop offset="100%" stop-color="#7B0D1E"/>
+    </radialGradient>
+    <radialGradient id="rose-petal-1" cx="40%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#FF4D6D" stop-opacity="0.95"/>
+      <stop offset="70%" stop-color="#C9184A" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#7B0D1E" stop-opacity="0.85"/>
+    </radialGradient>
+    <radialGradient id="rose-petal-2" cx="55%" cy="30%" r="65%">
+      <stop offset="0%" stop-color="#E63946" stop-opacity="0.9"/>
+      <stop offset="65%" stop-color="#C9184A" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#900020" stop-opacity="0.8"/>
+    </radialGradient>
+
+    <!-- Gradientes dos lírios -->
+    <linearGradient id="lily-petal-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="50%" stop-color="#FFF8F0"/>
+      <stop offset="100%" stop-color="#FFE8D6"/>
+    </linearGradient>
+    <radialGradient id="lily-center-grad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFE066"/>
+      <stop offset="60%" stop-color="#FFD700"/>
+      <stop offset="100%" stop-color="#FFA500"/>
+    </radialGradient>
+
+    <!-- Gradiente dos caules -->
+    <linearGradient id="stem-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1B4332"/>
+      <stop offset="50%" stop-color="#2D6A4F"/>
+      <stop offset="100%" stop-color="#40916C"/>
+    </linearGradient>
+
+    <!-- Gradiente das folhas -->
+    <radialGradient id="leaf-grad" cx="30%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#52B788"/>
+      <stop offset="50%" stop-color="#40916C"/>
+      <stop offset="100%" stop-color="#1B4332"/>
+    </radialGradient>
+
+    <!-- Gradiente do laço -->
+    <linearGradient id="ribbon-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF4D6D"/>
+      <stop offset="100%" stop-color="#C9184A"/>
+    </linearGradient>
+
+    <!-- Sombras e filtros -->
+    <filter id="petal-glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="3" result="blur"/>
+      <feFlood flood-color="#C9184A" flood-opacity="0.3" result="color"/>
+      <feComposite in="color" in2="blur" operator="in" result="shadow"/>
+      <feMerge>
+        <feMergeNode in="shadow"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="lily-glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="4" result="blur"/>
+      <feFlood flood-color="#FFD700" flood-opacity="0.25" result="color"/>
+      <feComposite in="color" in2="blur" operator="in" result="shadow"/>
+      <feMerge>
+        <feMergeNode in="shadow"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="stem-shadow" x="-10%" y="0%" width="120%" height="100%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="2" result="blur"/>
+      <feOffset dx="2" dy="0" result="offset"/>
+      <feFlood flood-color="#0D0208" flood-opacity="0.4" result="color"/>
+      <feComposite in="color" in2="offset" operator="in" result="shadow"/>
+      <feMerge>
+        <feMergeNode in="shadow"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Clip path do SVG -->
+    <clipPath id="svg-clip">
+      <rect width="500" height="640"/>
+    </clipPath>
+  </defs>
+
+  <!-- CSS animations embutidas -->
+  <style>
+    /* Tulipas — balançam levemente */
+    .tulip-1 { animation: tulip-sway-1 3.2s ease-in-out infinite; transform-origin: 130px 530px; }
+    .tulip-2 { animation: tulip-sway-2 2.8s ease-in-out infinite; transform-origin: 250px 540px; }
+    .tulip-3 { animation: tulip-sway-3 3.6s ease-in-out infinite; transform-origin: 370px 525px; }
+
+    @keyframes tulip-sway-1 {
+      0%,100% { transform: rotate(-4deg); }
+      50%      { transform: rotate(3deg); }
+    }
+    @keyframes tulip-sway-2 {
+      0%,100% { transform: rotate(3deg); }
+      50%      { transform: rotate(-4deg); }
+    }
+    @keyframes tulip-sway-3 {
+      0%,100% { transform: rotate(-3deg); }
+      50%      { transform: rotate(4deg); }
+    }
+
+    /* Rosas — respiram (scale suave) */
+    .rose-1 { animation: breathe 3.8s ease-in-out infinite; transform-origin: 165px 270px; }
+    .rose-2 { animation: breathe 3.4s ease-in-out 0.6s infinite; transform-origin: 255px 240px; }
+    .rose-3 { animation: breathe 4.0s ease-in-out 1.1s infinite; transform-origin: 335px 265px; }
+    .rose-small-l { animation: breathe 3.2s ease-in-out 0.3s infinite; transform-origin: 95px 370px; }
+    .rose-small-r { animation: breathe 3.5s ease-in-out 0.9s infinite; transform-origin: 400px 375px; }
+
+    @keyframes breathe {
+      0%,100% { transform: scale(1); }
+      50%      { transform: scale(1.07); }
+    }
+
+    /* Lírios — abrem ao surgir */
+    .lily-1 { animation: lily-bloom 1s ease-out 0.4s both; transform-origin: 140px 215px; }
+    .lily-2 { animation: lily-bloom 1s ease-out 0.8s both; transform-origin: 360px 220px; }
+
+    @keyframes lily-bloom {
+      0%   { opacity: 0; transform: scale(0.4) translateY(18px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    /* Estames dos lírios */
+    .stamen { animation: stamen-move 2.2s ease-in-out infinite; transform-origin: bottom center; }
+    .stamen-2 { animation-delay: 0.3s; }
+    .stamen-3 { animation-delay: 0.6s; }
+
+    @keyframes stamen-move {
+      0%,100% { transform: rotate(-6deg); }
+      50%      { transform: rotate(6deg); }
+    }
+
+    /* Folhas — ondulam */
+    .leaf { animation: leaf-wave 4.5s ease-in-out infinite; }
+    .leaf-2 { animation-delay: 0.8s; }
+    .leaf-3 { animation-delay: 1.5s; }
+    .leaf-4 { animation-delay: 2.0s; }
+    .leaf-5 { animation-delay: 0.4s; }
+    .leaf-6 { animation-delay: 1.2s; }
+
+    @keyframes leaf-wave {
+      0%,100% { transform: scaleX(1) rotate(0deg); }
+      50%      { transform: scaleX(1.06) rotate(2deg); }
+    }
+
+    /* Laço */
+    .ribbon { animation: ribbon-wave 3s ease-in-out infinite; transform-origin: 250px 605px; }
+    @keyframes ribbon-wave {
+      0%,100% { transform: scaleX(1); }
+      50%      { transform: scaleX(1.04); }
+    }
+
+    /* Brilhos dourados nos lírios */
+    .lily-center { animation: golden-glow 2s ease-in-out infinite; }
+    @keyframes golden-glow {
+      0%,100% { filter: brightness(1); }
+      50%      { filter: brightness(1.4) drop-shadow(0 0 6px #FFD700); }
+    }
+
+    /* Pétalas espalhadas — flutuam levemente */
+    .scatter { animation: scatter-float 5s ease-in-out infinite; }
+    .scatter-2 { animation-delay: 1.2s; }
+    .scatter-3 { animation-delay: 2.5s; }
+    .scatter-4 { animation-delay: 0.7s; }
+
+    @keyframes scatter-float {
+      0%,100% { transform: rotate(0deg) translateY(0); }
+      50%      { transform: rotate(8deg) translateY(-4px); }
+    }
+
+    /* Hover interações */
+    .tulip-1:hover, .tulip-2:hover, .tulip-3:hover,
+    .rose-1:hover, .rose-2:hover, .rose-3:hover,
+    .rose-small-l:hover, .rose-small-r:hover,
+    .lily-1:hover, .lily-2:hover {
+      filter: brightness(1.15) drop-shadow(0 0 8px rgba(255,215,0,0.5));
+      cursor: pointer;
+    }
+  </style>
+
+  <g clip-path="url(#svg-clip)">
+
+    <!-- ================================================
+         CAULES PRINCIPAIS
+         ================================================ -->
+    <g filter="url(#stem-shadow)">
+      <!-- Caule central -->
+      <path d="M 250 610 C 248 570 245 530 242 490" stroke="url(#stem-grad)" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <!-- Caule tulipa esquerda -->
+      <path d="M 250 610 C 240 575 215 550 130 535" stroke="url(#stem-grad)" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <!-- Caule tulipa direita -->
+      <path d="M 250 610 C 260 575 285 548 370 530" stroke="url(#stem-grad)" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <!-- Caule rosa esquerda grande -->
+      <path d="M 250 610 C 238 580 200 540 165 440" stroke="url(#stem-grad)" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <!-- Caule rosa direita grande -->
+      <path d="M 250 610 C 262 580 300 542 335 438" stroke="url(#stem-grad)" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <!-- Caule rosa central -->
+      <path d="M 250 610 C 250 580 252 540 255 415" stroke="url(#stem-grad)" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <!-- Caule lírio esquerdo -->
+      <path d="M 250 610 C 230 580 185 545 140 395" stroke="url(#stem-grad)" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <!-- Caule lírio direito -->
+      <path d="M 250 610 C 270 580 315 545 360 398" stroke="url(#stem-grad)" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <!-- Caule rosa pequena esquerda -->
+      <path d="M 250 610 C 220 590 155 565 95 450" stroke="url(#stem-grad)" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <!-- Caule rosa pequena direita -->
+      <path d="M 250 610 C 280 590 345 565 400 453" stroke="url(#stem-grad)" stroke-width="4" fill="none" stroke-linecap="round"/>
+    </g>
+
+    <!-- ================================================
+         FOLHAS
+         ================================================ -->
+    <!-- Folhas caule esquerdo -->
+    <ellipse class="leaf" cx="195" cy="560" rx="28" ry="11" fill="url(#leaf-grad)" transform="rotate(-35 195 560)" opacity="0.92"/>
+    <ellipse class="leaf leaf-2" cx="175" cy="535" rx="24" ry="10" fill="url(#leaf-grad)" transform="rotate(-45 175 535)" opacity="0.88"/>
+    <!-- Folhas caule direito -->
+    <ellipse class="leaf leaf-3" cx="305" cy="558" rx="28" ry="11" fill="url(#leaf-grad)" transform="rotate(35 305 558)" opacity="0.92"/>
+    <ellipse class="leaf leaf-4" cx="325" cy="533" rx="24" ry="10" fill="url(#leaf-grad)" transform="rotate(45 325 533)" opacity="0.88"/>
+    <!-- Folhas caule central -->
+    <ellipse class="leaf leaf-5" cx="232" cy="545" rx="20" ry="9" fill="url(#leaf-grad)" transform="rotate(-20 232 545)" opacity="0.85"/>
+    <ellipse class="leaf leaf-6" cx="268" cy="542" rx="20" ry="9" fill="url(#leaf-grad)" transform="rotate(20 268 542)" opacity="0.85"/>
+
+    <!-- Nervura das folhas maiores -->
+    <line x1="178" y1="565" x2="195" y2="555" stroke="#1B4332" stroke-width="1" opacity="0.6"/>
+    <line x1="310" y1="562" x2="295" y2="553" stroke="#1B4332" stroke-width="1" opacity="0.6"/>
+
+    <!-- ================================================
+         LAÇO
+         ================================================ -->
+    <g class="ribbon">
+      <!-- Laço esquerdo -->
+      <path d="M 250 610 Q 215 595 210 578 Q 215 568 235 578 Q 248 592 250 600 Z"
+            fill="url(#ribbon-grad)" opacity="0.95"/>
+      <!-- Laço direito -->
+      <path d="M 250 610 Q 285 595 290 578 Q 285 568 265 578 Q 252 592 250 600 Z"
+            fill="#E63946" opacity="0.92"/>
+      <!-- Nó central -->
+      <ellipse cx="250" cy="596" rx="11" ry="9" fill="#FFD700" opacity="0.95"/>
+      <ellipse cx="250" cy="596" rx="6" ry="5" fill="#FFE066"/>
+      <!-- Fitas caindo -->
+      <path d="M 240 605 Q 228 615 222 628" stroke="#C9184A" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M 260 605 Q 272 615 278 628" stroke="#FF4D6D" stroke-width="3" fill="none" stroke-linecap="round"/>
+    </g>
+
+    <!-- ================================================
+         TULIPA 1 — ESQUERDA
+         ================================================ -->
+    <g class="tulip-1" filter="url(#petal-glow)">
+      <!-- Folha da tulipa -->
+      <ellipse cx="115" cy="495" rx="22" ry="9" fill="url(#leaf-grad)" transform="rotate(-30 115 495)" opacity="0.9"/>
+      <!-- Sépala -->
+      <ellipse cx="130" cy="520" rx="8" ry="6" fill="#1B4332" opacity="0.7"/>
+      <!-- Pétala esquerda -->
+      <ellipse cx="112" cy="488" rx="15" ry="26" fill="url(#tulip-grad-1)"
+               transform="rotate(-18 112 488)" opacity="0.93"/>
+      <!-- Pétala direita -->
+      <ellipse cx="148" cy="488" rx="15" ry="26" fill="url(#tulip-grad-1)"
+               transform="rotate(18 148 488)" opacity="0.93"/>
+      <!-- Pétala central (mais alta) -->
+      <ellipse cx="130" cy="478" rx="16" ry="28" fill="url(#tulip-grad-2)" opacity="0.97"/>
+      <!-- Brilho interno -->
+      <ellipse cx="126" cy="468" rx="5" ry="10" fill="#FF4D6D" opacity="0.35" transform="rotate(-5 126 468)"/>
+      <!-- Pétala traseira visível -->
+      <ellipse cx="130" cy="492" rx="18" ry="10" fill="#7B0D1E" opacity="0.45"/>
+    </g>
+
+    <!-- ================================================
+         TULIPA 2 — CENTRO
+         ================================================ -->
+    <g class="tulip-2" filter="url(#petal-glow)">
+      <ellipse cx="268" cy="500" rx="23" ry="10" fill="url(#leaf-grad)" transform="rotate(25 268 500)" opacity="0.9"/>
+      <ellipse cx="250" cy="525" rx="9" ry="7" fill="#1B4332" opacity="0.7"/>
+      <!-- Pétalas -->
+      <ellipse cx="230" cy="490" rx="16" ry="28" fill="url(#tulip-grad-3)"
+               transform="rotate(-20 230 490)" opacity="0.93"/>
+      <ellipse cx="270" cy="490" rx="16" ry="28" fill="url(#tulip-grad-3)"
+               transform="rotate(20 270 490)" opacity="0.93"/>
+      <ellipse cx="250" cy="478" rx="17" ry="31" fill="url(#tulip-grad-2)" opacity="0.97"/>
+      <!-- Brilho -->
+      <ellipse cx="245" cy="466" rx="5" ry="12" fill="#FF6B8A" opacity="0.3" transform="rotate(-4 245 466)"/>
+      <ellipse cx="250" cy="497" rx="19" ry="11" fill="#7B0D1E" opacity="0.4"/>
+    </g>
+
+    <!-- ================================================
+         TULIPA 3 — DIREITA
+         ================================================ -->
+    <g class="tulip-3" filter="url(#petal-glow)">
+      <ellipse cx="352" cy="493" rx="22" ry="9" fill="url(#leaf-grad)" transform="rotate(-28 352 493)" opacity="0.9"/>
+      <ellipse cx="370" cy="518" rx="8" ry="6" fill="#1B4332" opacity="0.7"/>
+      <ellipse cx="352" cy="484" rx="15" ry="26" fill="url(#tulip-grad-1)"
+               transform="rotate(-18 352 484)" opacity="0.93"/>
+      <ellipse cx="388" cy="484" rx="15" ry="26" fill="url(#tulip-grad-1)"
+               transform="rotate(18 388 484)" opacity="0.93"/>
+      <ellipse cx="370" cy="474" rx="16" ry="28" fill="url(#tulip-grad-2)" opacity="0.97"/>
+      <ellipse cx="366" cy="463" rx="5" ry="10" fill="#FF4D6D" opacity="0.32" transform="rotate(-4 366 463)"/>
+      <ellipse cx="370" cy="488" rx="18" ry="10" fill="#7B0D1E" opacity="0.42"/>
+    </g>
+
+    <!-- ================================================
+         ROSA 1 — ESQUERDA GRANDE
+         ================================================ -->
+    <g class="rose-1" filter="url(#petal-glow)">
+      <!-- Folha da rosa -->
+      <ellipse cx="185" cy="390" rx="20" ry="8" fill="url(#leaf-grad)" transform="rotate(20 185 390)" opacity="0.88"/>
+      <!-- Sépala -->
+      <circle cx="165" cy="310" r="14" fill="#1B4332" opacity="0.5"/>
+      <!-- Pétalas externas -->
+      <ellipse cx="165" cy="285" rx="22" ry="16" fill="url(#rose-petal-1)" opacity="0.88"/>
+      <ellipse cx="165" cy="285" rx="22" ry="16" fill="url(#rose-petal-1)" opacity="0.88" transform="rotate(45 165 300)"/>
+      <ellipse cx="165" cy="285" rx="22" ry="16" fill="url(#rose-petal-2)" opacity="0.85" transform="rotate(90 165 300)"/>
+      <ellipse cx="165" cy="285" rx="22" ry="16" fill="url(#rose-petal-1)" opacity="0.85" transform="rotate(135 165 300)"/>
+      <ellipse cx="165" cy="285" rx="22" ry="16" fill="url(#rose-petal-2)" opacity="0.88" transform="rotate(180 165 300)"/>
+      <ellipse cx="165" cy="285" rx="22" ry="16" fill="url(#rose-petal-1)" opacity="0.87" transform="rotate(225 165 300)"/>
+      <ellipse cx="165" cy="285" rx="22" ry="16" fill="url(#rose-petal-2)" opacity="0.86" transform="rotate(270 165 300)"/>
+      <ellipse cx="165" cy="285" rx="22" ry="16" fill="url(#rose-petal-1)" opacity="0.88" transform="rotate(315 165 300)"/>
+      <!-- Pétalas médias -->
+      <ellipse cx="165" cy="288" rx="16" ry="12" fill="url(#rose-petal-2)" opacity="0.9" transform="rotate(22 165 300)"/>
+      <ellipse cx="165" cy="288" rx="16" ry="12" fill="url(#rose-petal-1)" opacity="0.9" transform="rotate(67 165 300)"/>
+      <ellipse cx="165" cy="288" rx="16" ry="12" fill="url(#rose-petal-2)" opacity="0.9" transform="rotate(112 165 300)"/>
+      <ellipse cx="165" cy="288" rx="16" ry="12" fill="url(#rose-petal-1)" opacity="0.9" transform="rotate(157 165 300)"/>
+      <ellipse cx="165" cy="288" rx="16" ry="12" fill="url(#rose-petal-2)" opacity="0.9" transform="rotate(202 165 300)"/>
+      <ellipse cx="165" cy="288" rx="16" ry="12" fill="url(#rose-petal-1)" opacity="0.9" transform="rotate(247 165 300)"/>
+      <!-- Pétalas internas -->
+      <ellipse cx="165" cy="292" rx="10" ry="8" fill="url(#rose-center)" opacity="0.92" transform="rotate(30 165 300)"/>
+      <ellipse cx="165" cy="292" rx="10" ry="8" fill="url(#rose-center)" opacity="0.92" transform="rotate(90 165 300)"/>
+      <ellipse cx="165" cy="292" rx="10" ry="8" fill="url(#rose-center)" opacity="0.92" transform="rotate(150 165 300)"/>
+      <ellipse cx="165" cy="292" rx="10" ry="8" fill="url(#rose-center)" opacity="0.92" transform="rotate(210 165 300)"/>
+      <ellipse cx="165" cy="292" rx="10" ry="8" fill="url(#rose-center)" opacity="0.92" transform="rotate(270 165 300)"/>
+      <ellipse cx="165" cy="292" rx="10" ry="8" fill="url(#rose-center)" opacity="0.92" transform="rotate(330 165 300)"/>
+      <!-- Núcleo -->
+      <circle cx="165" cy="300" r="7" fill="#7B0D1E" opacity="0.95"/>
+      <circle cx="163" cy="298" r="3" fill="#FFD700" opacity="0.7"/>
+    </g>
+
+    <!-- ================================================
+         ROSA 2 — CENTRAL GRANDE
+         ================================================ -->
+    <g class="rose-2" filter="url(#petal-glow)">
+      <ellipse cx="235" cy="380" rx="21" ry="8" fill="url(#leaf-grad)" transform="rotate(-18 235 380)" opacity="0.88"/>
+      <circle cx="255" cy="285" r="15" fill="#1B4332" opacity="0.45"/>
+      <!-- Pétalas externas -->
+      <ellipse cx="255" cy="258" rx="24" ry="17" fill="url(#rose-petal-2)" opacity="0.88"/>
+      <ellipse cx="255" cy="258" rx="24" ry="17" fill="url(#rose-petal-1)" opacity="0.87" transform="rotate(45 255 275)"/>
+      <ellipse cx="255" cy="258" rx="24" ry="17" fill="url(#rose-petal-2)" opacity="0.86" transform="rotate(90 255 275)"/>
+      <ellipse cx="255" cy="258" rx="24" ry="17" fill="url(#rose-petal-1)" opacity="0.87" transform="rotate(135 255 275)"/>
+      <ellipse cx="255" cy="258" rx="24" ry="17" fill="url(#rose-petal-2)" opacity="0.87" transform="rotate(180 255 275)"/>
+      <ellipse cx="255" cy="258" rx="24" ry="17" fill="url(#rose-petal-1)" opacity="0.86" transform="rotate(225 255 275)"/>
+      <ellipse cx="255" cy="258" rx="24" ry="17" fill="url(#rose-petal-2)" opacity="0.87" transform="rotate(270 255 275)"/>
+      <ellipse cx="255" cy="258" rx="24" ry="17" fill="url(#rose-petal-1)" opacity="0.87" transform="rotate(315 255 275)"/>
+      <!-- Pétalas médias -->
+      <ellipse cx="255" cy="262" rx="17" ry="13" fill="url(#rose-petal-1)" opacity="0.91" transform="rotate(22 255 275)"/>
+      <ellipse cx="255" cy="262" rx="17" ry="13" fill="url(#rose-petal-2)" opacity="0.91" transform="rotate(67 255 275)"/>
+      <ellipse cx="255" cy="262" rx="17" ry="13" fill="url(#rose-petal-1)" opacity="0.91" transform="rotate(112 255 275)"/>
+      <ellipse cx="255" cy="262" rx="17" ry="13" fill="url(#rose-petal-2)" opacity="0.91" transform="rotate(157 255 275)"/>
+      <ellipse cx="255" cy="262" rx="17" ry="13" fill="url(#rose-petal-1)" opacity="0.91" transform="rotate(202 255 275)"/>
+      <ellipse cx="255" cy="262" rx="17" ry="13" fill="url(#rose-petal-2)" opacity="0.91" transform="rotate(247 255 275)"/>
+      <!-- Internas -->
+      <ellipse cx="255" cy="266" rx="11" ry="9" fill="url(#rose-center)" opacity="0.93" transform="rotate(30 255 275)"/>
+      <ellipse cx="255" cy="266" rx="11" ry="9" fill="url(#rose-center)" opacity="0.93" transform="rotate(90 255 275)"/>
+      <ellipse cx="255" cy="266" rx="11" ry="9" fill="url(#rose-center)" opacity="0.93" transform="rotate(150 255 275)"/>
+      <ellipse cx="255" cy="266" rx="11" ry="9" fill="url(#rose-center)" opacity="0.93" transform="rotate(210 255 275)"/>
+      <ellipse cx="255" cy="266" rx="11" ry="9" fill="url(#rose-center)" opacity="0.93" transform="rotate(270 255 275)"/>
+      <ellipse cx="255" cy="266" rx="11" ry="9" fill="url(#rose-center)" opacity="0.93" transform="rotate(330 255 275)"/>
+      <circle cx="255" cy="275" r="8" fill="#7B0D1E" opacity="0.95"/>
+      <circle cx="253" cy="272" r="3.5" fill="#FFD700" opacity="0.65"/>
+    </g>
+
+    <!-- ================================================
+         ROSA 3 — DIREITA GRANDE
+         ================================================ -->
+    <g class="rose-3" filter="url(#petal-glow)">
+      <ellipse cx="315" cy="388" rx="20" ry="8" fill="url(#leaf-grad)" transform="rotate(-22 315 388)" opacity="0.88"/>
+      <circle cx="335" cy="310" r="14" fill="#1B4332" opacity="0.48"/>
+      <ellipse cx="335" cy="284" rx="22" ry="16" fill="url(#rose-petal-1)" opacity="0.88"/>
+      <ellipse cx="335" cy="284" rx="22" ry="16" fill="url(#rose-petal-2)" opacity="0.87" transform="rotate(45 335 298)"/>
+      <ellipse cx="335" cy="284" rx="22" ry="16" fill="url(#rose-petal-1)" opacity="0.86" transform="rotate(90 335 298)"/>
+      <ellipse cx="335" cy="284" rx="22" ry="16" fill="url(#rose-petal-2)" opacity="0.87" transform="rotate(135 335 298)"/>
+      <ellipse cx="335" cy="284" rx="22" ry="16" fill="url(#rose-petal-1)" opacity="0.87" transform="rotate(180 335 298)"/>
+      <ellipse cx="335" cy="284" rx="22" ry="16" fill="url(#rose-petal-2)" opacity="0.86" transform="rotate(225 335 298)"/>
+      <ellipse cx="335" cy="284" rx="22" ry="16" fill="url(#rose-petal-1)" opacity="0.87" transform="rotate(270 335 298)"/>
+      <ellipse cx="335" cy="284" rx="22" ry="16" fill="url(#rose-petal-2)" opacity="0.88" transform="rotate(315 335 298)"/>
+      <ellipse cx="335" cy="288" rx="16" ry="12" fill="url(#rose-petal-2)" opacity="0.91" transform="rotate(22 335 298)"/>
+      <ellipse cx="335" cy="288" rx="16" ry="12" fill="url(#rose-petal-1)" opacity="0.91" transform="rotate(82 335 298)"/>
+      <ellipse cx="335" cy="288" rx="16" ry="12" fill="url(#rose-petal-2)" opacity="0.91" transform="rotate(142 335 298)"/>
+      <ellipse cx="335" cy="288" rx="16" ry="12" fill="url(#rose-petal-1)" opacity="0.91" transform="rotate(202 335 298)"/>
+      <ellipse cx="335" cy="288" rx="16" ry="12" fill="url(#rose-petal-2)" opacity="0.91" transform="rotate(262 335 298)"/>
+      <ellipse cx="335" cy="292" rx="10" ry="8" fill="url(#rose-center)" opacity="0.93" transform="rotate(30 335 298)"/>
+      <ellipse cx="335" cy="292" rx="10" ry="8" fill="url(#rose-center)" opacity="0.93" transform="rotate(120 335 298)"/>
+      <ellipse cx="335" cy="292" rx="10" ry="8" fill="url(#rose-center)" opacity="0.93" transform="rotate(210 335 298)"/>
+      <ellipse cx="335" cy="292" rx="10" ry="8" fill="url(#rose-center)" opacity="0.93" transform="rotate(300 335 298)"/>
+      <circle cx="335" cy="298" r="7" fill="#7B0D1E" opacity="0.95"/>
+      <circle cx="333" cy="296" r="3" fill="#FFD700" opacity="0.68"/>
+    </g>
+
+    <!-- ================================================
+         ROSAS PEQUENAS
+         ================================================ -->
+    <g class="rose-small-l" filter="url(#petal-glow)">
+      <ellipse cx="95" cy="370" rx="16" ry="6" fill="url(#leaf-grad)" transform="rotate(-28 95 370)" opacity="0.85"/>
+      <ellipse cx="95" cy="352" rx="17" ry="13" fill="url(#rose-petal-1)" opacity="0.87"/>
+      <ellipse cx="95" cy="352" rx="17" ry="13" fill="url(#rose-petal-2)" opacity="0.86" transform="rotate(60 95 360)"/>
+      <ellipse cx="95" cy="352" rx="17" ry="13" fill="url(#rose-petal-1)" opacity="0.86" transform="rotate(120 95 360)"/>
+      <ellipse cx="95" cy="352" rx="17" ry="13" fill="url(#rose-petal-2)" opacity="0.87" transform="rotate(180 95 360)"/>
+      <ellipse cx="95" cy="352" rx="17" ry="13" fill="url(#rose-petal-1)" opacity="0.86" transform="rotate(240 95 360)"/>
+      <ellipse cx="95" cy="352" rx="17" ry="13" fill="url(#rose-petal-2)" opacity="0.87" transform="rotate(300 95 360)"/>
+      <ellipse cx="95" cy="355" rx="11" ry="8" fill="url(#rose-center)" opacity="0.92" transform="rotate(30 95 360)"/>
+      <ellipse cx="95" cy="355" rx="11" ry="8" fill="url(#rose-center)" opacity="0.92" transform="rotate(150 95 360)"/>
+      <ellipse cx="95" cy="355" rx="11" ry="8" fill="url(#rose-center)" opacity="0.92" transform="rotate(270 95 360)"/>
+      <circle cx="95" cy="360" r="6" fill="#7B0D1E" opacity="0.9"/>
+      <circle cx="94" cy="358" r="2.5" fill="#FFD700" opacity="0.7"/>
+    </g>
+
+    <g class="rose-small-r" filter="url(#petal-glow)">
+      <ellipse cx="400" cy="373" rx="16" ry="6" fill="url(#leaf-grad)" transform="rotate(28 400 373)" opacity="0.85"/>
+      <ellipse cx="400" cy="355" rx="17" ry="13" fill="url(#rose-petal-2)" opacity="0.87"/>
+      <ellipse cx="400" cy="355" rx="17" ry="13" fill="url(#rose-petal-1)" opacity="0.86" transform="rotate(60 400 363)"/>
+      <ellipse cx="400" cy="355" rx="17" ry="13" fill="url(#rose-petal-2)" opacity="0.86" transform="rotate(120 400 363)"/>
+      <ellipse cx="400" cy="355" rx="17" ry="13" fill="url(#rose-petal-1)" opacity="0.87" transform="rotate(180 400 363)"/>
+      <ellipse cx="400" cy="355" rx="17" ry="13" fill="url(#rose-petal-2)" opacity="0.86" transform="rotate(240 400 363)"/>
+      <ellipse cx="400" cy="355" rx="17" ry="13" fill="url(#rose-petal-1)" opacity="0.87" transform="rotate(300 400 363)"/>
+      <ellipse cx="400" cy="358" rx="11" ry="8" fill="url(#rose-center)" opacity="0.92" transform="rotate(30 400 363)"/>
+      <ellipse cx="400" cy="358" rx="11" ry="8" fill="url(#rose-center)" opacity="0.92" transform="rotate(150 400 363)"/>
+      <ellipse cx="400" cy="358" rx="11" ry="8" fill="url(#rose-center)" opacity="0.92" transform="rotate(270 400 363)"/>
+      <circle cx="400" cy="363" r="6" fill="#7B0D1E" opacity="0.9"/>
+      <circle cx="399" cy="361" r="2.5" fill="#FFD700" opacity="0.7"/>
+    </g>
+
+    <!-- ================================================
+         LÍRIO 1 — ESQUERDA
+         ================================================ -->
+    <g class="lily-1" filter="url(#lily-glow)">
+      <ellipse cx="158" cy="335" rx="19" ry="8" fill="url(#leaf-grad)" transform="rotate(22 158 335)" opacity="0.88"/>
+      <!-- 6 pétalas principais do lírio -->
+      <ellipse cx="140" cy="193" rx="10" ry="28" fill="url(#lily-petal-grad)" opacity="0.97"/>
+      <ellipse cx="140" cy="193" rx="10" ry="28" fill="url(#lily-petal-grad)" opacity="0.93"
+               transform="rotate(60 140 215)"/>
+      <ellipse cx="140" cy="193" rx="10" ry="28" fill="url(#lily-petal-grad)" opacity="0.93"
+               transform="rotate(120 140 215)"/>
+      <ellipse cx="140" cy="193" rx="10" ry="28" fill="url(#lily-petal-grad)" opacity="0.9"
+               transform="rotate(180 140 215)"/>
+      <ellipse cx="140" cy="193" rx="10" ry="28" fill="url(#lily-petal-grad)" opacity="0.9"
+               transform="rotate(240 140 215)"/>
+      <ellipse cx="140" cy="193" rx="10" ry="28" fill="url(#lily-petal-grad)" opacity="0.93"
+               transform="rotate(300 140 215)"/>
+      <!-- Manchas internas das pétalas (naturais) -->
+      <ellipse cx="140" cy="200" rx="3" ry="8" fill="#FFD700" opacity="0.2"/>
+      <ellipse cx="140" cy="200" rx="3" ry="8" fill="#FFD700" opacity="0.2" transform="rotate(60 140 215)"/>
+      <ellipse cx="140" cy="200" rx="3" ry="8" fill="#FFD700" opacity="0.2" transform="rotate(120 140 215)"/>
+      <!-- Centro dourado -->
+      <circle cx="140" cy="215" r="10" fill="url(#lily-center-grad)" class="lily-center" opacity="0.97"/>
+      <circle cx="140" cy="215" r="5" fill="#FFE066" opacity="0.9"/>
+      <!-- Estames -->
+      <line x1="140" y1="210" x2="148" y2="193" stroke="#C8A000" stroke-width="2" stroke-linecap="round" class="stamen"/>
+      <line x1="140" y1="210" x2="132" y2="193" stroke="#C8A000" stroke-width="2" stroke-linecap="round" class="stamen stamen-2"/>
+      <line x1="140" y1="210" x2="140" y2="190" stroke="#C8A000" stroke-width="2" stroke-linecap="round" class="stamen stamen-3"/>
+      <line x1="140" y1="210" x2="152" y2="200" stroke="#C8A000" stroke-width="1.5" stroke-linecap="round" class="stamen"/>
+      <line x1="140" y1="210" x2="128" y2="200" stroke="#C8A000" stroke-width="1.5" stroke-linecap="round" class="stamen stamen-2"/>
+      <line x1="140" y1="210" x2="150" y2="205" stroke="#C8A000" stroke-width="1.5" stroke-linecap="round" class="stamen stamen-3"/>
+      <!-- Anteras -->
+      <ellipse cx="148" cy="192" rx="3.5" ry="2" fill="#FFD700" transform="rotate(-15 148 192)"/>
+      <ellipse cx="132" cy="192" rx="3.5" ry="2" fill="#FFD700" transform="rotate(15 132 192)"/>
+      <ellipse cx="140" cy="189" rx="3.5" ry="2" fill="#FFD700"/>
+      <ellipse cx="152" cy="199" rx="3" ry="2" fill="#FFD700" transform="rotate(-30 152 199)"/>
+      <ellipse cx="128" cy="199" rx="3" ry="2" fill="#FFD700" transform="rotate(30 128 199)"/>
+      <ellipse cx="150" cy="204" rx="3" ry="2" fill="#FFD700" transform="rotate(-20 150 204)"/>
+    </g>
+
+    <!-- ================================================
+         LÍRIO 2 — DIREITA
+         ================================================ -->
+    <g class="lily-2" filter="url(#lily-glow)">
+      <ellipse cx="342" cy="338" rx="19" ry="8" fill="url(#leaf-grad)" transform="rotate(-22 342 338)" opacity="0.88"/>
+      <ellipse cx="360" cy="196" rx="10" ry="27" fill="url(#lily-petal-grad)" opacity="0.97"/>
+      <ellipse cx="360" cy="196" rx="10" ry="27" fill="url(#lily-petal-grad)" opacity="0.93"
+               transform="rotate(60 360 218)"/>
+      <ellipse cx="360" cy="196" rx="10" ry="27" fill="url(#lily-petal-grad)" opacity="0.93"
+               transform="rotate(120 360 218)"/>
+      <ellipse cx="360" cy="196" rx="10" ry="27" fill="url(#lily-petal-grad)" opacity="0.9"
+               transform="rotate(180 360 218)"/>
+      <ellipse cx="360" cy="196" rx="10" ry="27" fill="url(#lily-petal-grad)" opacity="0.9"
+               transform="rotate(240 360 218)"/>
+      <ellipse cx="360" cy="196" rx="10" ry="27" fill="url(#lily-petal-grad)" opacity="0.93"
+               transform="rotate(300 360 218)"/>
+      <ellipse cx="360" cy="204" rx="3" ry="8" fill="#FFD700" opacity="0.2"/>
+      <ellipse cx="360" cy="204" rx="3" ry="8" fill="#FFD700" opacity="0.2" transform="rotate(60 360 218)"/>
+      <ellipse cx="360" cy="204" rx="3" ry="8" fill="#FFD700" opacity="0.2" transform="rotate(120 360 218)"/>
+      <circle cx="360" cy="218" r="10" fill="url(#lily-center-grad)" class="lily-center" opacity="0.97"/>
+      <circle cx="360" cy="218" r="5" fill="#FFE066" opacity="0.9"/>
+      <line x1="360" y1="212" x2="368" y2="196" stroke="#C8A000" stroke-width="2" stroke-linecap="round" class="stamen"/>
+      <line x1="360" y1="212" x2="352" y2="196" stroke="#C8A000" stroke-width="2" stroke-linecap="round" class="stamen stamen-2"/>
+      <line x1="360" y1="212" x2="360" y2="193" stroke="#C8A000" stroke-width="2" stroke-linecap="round" class="stamen stamen-3"/>
+      <line x1="360" y1="212" x2="372" y2="203" stroke="#C8A000" stroke-width="1.5" stroke-linecap="round" class="stamen"/>
+      <line x1="360" y1="212" x2="348" y2="203" stroke="#C8A000" stroke-width="1.5" stroke-linecap="round" class="stamen stamen-2"/>
+      <ellipse cx="368" cy="195" rx="3.5" ry="2" fill="#FFD700" transform="rotate(-15 368 195)"/>
+      <ellipse cx="352" cy="195" rx="3.5" ry="2" fill="#FFD700" transform="rotate(15 352 195)"/>
+      <ellipse cx="360" cy="192" rx="3.5" ry="2" fill="#FFD700"/>
+      <ellipse cx="372" cy="202" rx="3" ry="2" fill="#FFD700" transform="rotate(-30 372 202)"/>
+      <ellipse cx="348" cy="202" rx="3" ry="2" fill="#FFD700" transform="rotate(30 348 202)"/>
+    </g>
+
+    <!-- ================================================
+         PÉTALAS ESPALHADAS
+         ================================================ -->
+    <ellipse class="scatter" cx="65" cy="420" rx="14" ry="8" fill="#FFB3C1" opacity="0.55" transform="rotate(-28 65 420)"/>
+    <ellipse class="scatter scatter-2" cx="435" cy="430" rx="12" ry="7" fill="#FF4D6D" opacity="0.45" transform="rotate(35 435 430)"/>
+    <ellipse class="scatter scatter-3" cx="50" cy="310" rx="11" ry="6" fill="#FFF8F0" opacity="0.5" transform="rotate(-15 50 310)"/>
+    <ellipse class="scatter scatter-4" cx="450" cy="305" rx="13" ry="7" fill="#FFB3C1" opacity="0.48" transform="rotate(22 450 305)"/>
+    <ellipse class="scatter" cx="80" cy="250" rx="9" ry="5" fill="#FF4D6D" opacity="0.4" transform="rotate(-38 80 250)"/>
+    <ellipse class="scatter scatter-2" cx="420" cy="255" rx="10" ry="6" fill="#FFF8F0" opacity="0.45" transform="rotate(42 420 255)"/>
+
+  </g>
+</svg>
