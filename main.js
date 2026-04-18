@@ -48,9 +48,6 @@ document.addEventListener('mousemove', (e) => {
 // Ocultar cursor padrão
 document.body.style.cursor = 'none';
 
-/* ============================================================
-   2. CANVAS DE PÉTALAS CAINDO (CONTÍNUAS)
-   ============================================================ */
 const petalCanvas = document.getElementById('petals-canvas');
 const pCtx = petalCanvas.getContext('2d');
 
@@ -258,14 +255,14 @@ btnToQuiz?.addEventListener('click', () => {
    ============================================================ */
 const quizData = [
   {
-    question: 'Qual flor favorita dela representa perfeitamente o amor que sentimos?',
-    answer: 'A tulipa vermelha 🌷',
-    feedback: 'Exatamente! Assim como ela, a tulipa tem beleza que encanta sem precisar de esforço. Simples e perfeita.'
+    question: 'Qual suas 3 flores prediletas?',
+    answer: 'A tulipa vermelha 🌷, Rosas e Lírios',
+    feedback: 'Sim, eu presto atenção nos detalhes.'
   },
   {
-    question: 'Se eu pudesse resumir nosso primeiro encontro em uma única palavra, seria...',
-    answer: 'Inevitável ✨',
-    feedback: 'Porque foi assim que se sentiu. Como se o universo tivesse colocado um no caminho do outro sem pedir permissão.'
+    question: 'Se eu pudesse resumir nossa primeira call em uma única palavra, seria...',
+    answer: 'Paz ✨',
+    feedback: 'Porque foi assim que me senti. Como se o universo tivesse colocado um no caminho do outro sem pedir permissão e então uma paz imensa habitou meu coração.'
   },
   {
     question: 'O que eu mais amo em você e que você talvez não perceba tanto?',
@@ -275,11 +272,11 @@ const quizData = [
   {
     question: 'Se os nossos momentos juntos tivessem uma trilha sonora, qual seria o instrumento principal?',
     answer: 'Piano 🎹',
-    feedback: 'Suave nas partes calmas, intenso nas emocionantes. Assim como a gente — com variações, mas sempre harmonioso.'
+    feedback: 'Suave nas partes calmas, intenso nas emocionantes. Assim como a gente, com variações, mas sempre harmonioso.'
   },
   {
     question: 'O que eu sei hoje que não sabia antes de você?',
-    answer: 'Que o amor pode ser tranquilo e ao mesmo tempo intenso 🌹',
+    answer: 'Que o amor pode ser tranquilo e ao mesmo tempo intenso',
     feedback: 'Com você aprendi que amor de verdade não precisa ser tempestuoso para ser profundo. Pode ser calmo e te mudar por completo.'
   }
 ];
@@ -431,17 +428,17 @@ function initBouquet() {
       return res.text();
     })
     .then(svgText => {
-      // Remove o spinner
+      
       loadingEl?.remove();
 
-      // Injeta o SVG inline
+      
       const parser   = new DOMParser();
       const svgDoc   = parser.parseFromString(svgText, 'image/svg+xml');
       const svgEl    = svgDoc.querySelector('svg');
 
       if (!svgEl) return;
 
-      // Garante que o SVG se adapta ao container
+      
       svgEl.removeAttribute('width');
       svgEl.removeAttribute('height');
       svgEl.style.width  = '100%';
@@ -449,7 +446,7 @@ function initBouquet() {
 
       wrapper.appendChild(svgEl);
 
-      // Attach interações por grupo de flores
+      
       let activeTooltip = null;
 
       flowerClassMap.forEach(({ classes, tooltip }) => {
@@ -480,7 +477,7 @@ function initBouquet() {
     })
     .catch(err => {
       console.warn('Erro ao carregar bouquet.svg:', err);
-      // Fallback: esconde o spinner silenciosamente
+      
       if (loadingEl) loadingEl.style.display = 'none';
     });
 }
@@ -570,7 +567,7 @@ function initPergunta() {
   const questionEl    = document.getElementById('question-display');
   const answersEl     = document.getElementById('answer-buttons');
 
-  const declarationText = 'Tem dias que eu acordo e a primeira coisa que penso é em você.\nTem noites que eu adormeço com um sorriso sem perceber por quê — e depois lembro.\nÉ que você existe. E isso, sozinho, já muda tudo.';
+  const declarationText = 'Tem dias que eu acordo e a primeira coisa que penso é em você.\nTem noites que eu adormeço com um sorriso sem perceber por quê e depois lembro.\nÉ que você existe. E isso, sozinho, já muda tudo.';
 
   answersEl.style.opacity = '0';
 
