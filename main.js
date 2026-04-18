@@ -408,49 +408,81 @@ btnToBouquet?.addEventListener('click', () => {
 });
 
 /* ============================================================
-   10. BUQUÊ — TOOLTIPS E INTERAÇÕES
+   10. BUQUÊ — FETCH bouquet.svg + TOOLTIPS E INTERAÇÕES
    ============================================================ */
 function initBouquet() {
-  const svg           = document.getElementById('bouquet-svg');
-  const tooltipTulip  = document.getElementById('tooltip-tulip');
-  const tooltipRose   = document.getElementById('tooltip-rose');
-  const tooltipLily   = document.getElementById('tooltip-lily');
+  const wrapper      = document.getElementById('bouquet-wrapper');
+  const loadingEl    = document.getElementById('bouquet-loading');
+  const tooltipTulip = document.getElementById('tooltip-tulip');
+  const tooltipRose  = document.getElementById('tooltip-rose');
+  const tooltipLily  = document.getElementById('tooltip-lily');
 
-  const tooltipMap = {
-    tulip: tooltipTulip,
-    rose:  tooltipRose,
-    lily:  tooltipLily
-  };
+  // Mapa: quais classes do bouquet.svg correspondem a qual tooltip
+  const flowerClassMap = [
+    { classes: ['tulip-1', 'tulip-2', 'tulip-3'],           tooltip: tooltipTulip },
+    { classes: ['rose-1', 'rose-2', 'rose-3',
+                'rose-small-l', 'rose-small-r'],             tooltip: tooltipRose  },
+    { classes: ['lily-1', 'lily-2'],                         tooltip: tooltipLily  },
+  ];
 
-  let activeTooltip = null;
+  fetch('bouquet.svg')
+    .then(res => {
+      if (!res.ok) throw new Error('bouquet.svg não encontrado');
+      return res.text();
+    })
+    .then(svgText => {
+      // Remove o spinner
+      loadingEl?.remove();
 
-  svg.querySelectorAll('.flower').forEach(flower => {
-    const type = flower.dataset.flower;
-    const tooltip = tooltipMap[type];
+      // Injeta o SVG inline
+      const parser   = new DOMParser();
+      const svgDoc   = parser.parseFromString(svgText, 'image/svg+xml');
+      const svgEl    = svgDoc.querySelector('svg');
 
-    flower.style.cursor = 'pointer';
+      if (!svgEl) return;
 
-    flower.addEventListener('mouseenter', () => {
-      if (activeTooltip && activeTooltip !== tooltip) {
-        activeTooltip.classList.remove('visible');
-      }
-      tooltip?.classList.add('visible');
-      activeTooltip = tooltip;
+      // Garante que o SVG se adapta ao container
+      svgEl.removeAttribute('width');
+      svgEl.removeAttribute('height');
+      svgEl.style.width  = '100%';
+      svgEl.style.height = 'auto';
 
-      // leve scale no hover
-      flower.style.transition = 'transform 0.3s ease';
-      flower.style.transform  = 'scale(1.08)';
+      wrapper.appendChild(svgEl);
+
+      // Attach interações por grupo de flores
+      let activeTooltip = null;
+
+      flowerClassMap.forEach(({ classes, tooltip }) => {
+        classes.forEach(cls => {
+          const el = svgEl.querySelector('.' + cls);
+          if (!el) return;
+
+          el.style.cursor = 'pointer';
+
+          el.addEventListener('mouseenter', () => {
+            if (activeTooltip && activeTooltip !== tooltip) {
+              activeTooltip.classList.remove('visible');
+            }
+            tooltip?.classList.add('visible');
+            activeTooltip = tooltip;
+          });
+
+          el.addEventListener('mouseleave', () => {
+            tooltip?.classList.remove('visible');
+            if (activeTooltip === tooltip) activeTooltip = null;
+          });
+
+          el.addEventListener('click', () => {
+            spawnFlowerParticles(el);
+          });
+        });
+      });
+    })
+    .catch(err => {
+      console.warn('Erro ao carregar bouquet.svg:', err);
+      // Fallback: esconde o spinner silenciosamente
+      if (loadingEl) loadingEl.style.display = 'none';
     });
-
-    flower.addEventListener('mouseleave', () => {
-      tooltip?.classList.remove('visible');
-      flower.style.transform = '';
-    });
-
-    flower.addEventListener('click', () => {
-      spawnFlowerParticles(flower);
-    });
-  });
 }
 
 function spawnFlowerParticles(flowerEl) {

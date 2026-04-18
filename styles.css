@@ -1096,6 +1096,42 @@ body {
 }
 
 /* ====================================================
+   BOUQUET LOADING STATE
+   ==================================================== */
+.bouquet-loading {
+  width: 100%;
+  max-width: 400px;
+  height: 340px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bouquet-loading-inner {
+  width: 48px;
+  height: 48px;
+  border: 3px solid rgba(201, 24, 74, 0.2);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: bouquet-spin 0.9s linear infinite;
+}
+
+@keyframes bouquet-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* SVG injetado pelo bouquet.svg */
+#bouquet-wrapper > svg {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 20px 60px rgba(201, 24, 74, 0.3));
+  transition: filter 0.4s;
+}
+#bouquet-wrapper > svg:hover {
+  filter: drop-shadow(0 20px 80px rgba(201, 24, 74, 0.5)) drop-shadow(0 0 40px rgba(255, 215, 0, 0.2));
+}
+
+/* ====================================================
    SELECTION COLOR
    ==================================================== */
 ::selection {
